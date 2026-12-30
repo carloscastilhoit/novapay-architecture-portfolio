@@ -4,6 +4,8 @@
 
 > Hands-on project based on a real-world fintech scenario, deployed in my own AWS account. NovaPay is a fictional company. My role in the project: **Cloud Architect**.
 
+**The goal of this project was to do the entire architecture review with AI agents.** I worked in Claude Code, directing agents with defined roles and a reusable skill called `draw-and-price`. The agents explored the AWS account, drew the architecture, and calculated the costs. I set the direction, approved the plan, and checked the results.
+
 ## The problem
 
 The platform processes payments, but nobody had a complete view of how it works, what it costs, or where it can fail. Before proposing any change, three questions needed answers:
@@ -12,7 +14,16 @@ The platform processes payments, but nobody had a complete view of how it works,
 2. What does it cost per month at list price?
 3. What could stop or expose the operation?
 
-## What I did
+## How the AI agents did the work
+
+| Step | Done by the AI agents | Done by me |
+|---|---|---|
+| Plan | `cloud-architect` proposed a read-only discovery plan | Reviewed and approved it |
+| Discover and draw | `cloud-architect` read the AWS account and drew it as code, using the `draw-and-price` skill | Directed the work and reviewed the diagram |
+| Price | `cost-analyst` priced each component from the AWS Price List | Reviewed the cost model |
+| Stay safe | A hook checked every shell command the agents tried to run | Confirmed that it blocked a change |
+
+## The approach
 
 - **Plan before action.** The `cloud-architect` agent proposed a read-only discovery plan and started only after I approved it.
 - **Read-only discovery.** The agents used commands that only describe, list, or get. Comparing the CloudFormation stack with tagged resources helped reveal what had been built by hand, outside the stack.
@@ -90,4 +101,6 @@ This is a separate, reviewed copy of the work. Account and resource identifiers 
 
 ---
 
-Project completed in the AI Agents Bootcamp by The Cloud Bootcamp.
+[Carlos Castilho on LinkedIn](https://www.linkedin.com/in/cfcastilho) · [GitHub](https://github.com/carloscastilhoit)
+
+Built hands-on during the AI Agents Bootcamp (The Cloud Bootcamp).
