@@ -14,26 +14,16 @@ The platform processes payments, but nobody had a complete view of how it works,
 2. What does it cost per month at list price?
 3. What could stop or expose the operation?
 
-## How the AI agents did the work
+## What I did
 
-| Step | Done by the AI agents | Done by me |
-|---|---|---|
-| Plan | `cloud-architect` proposed a read-only discovery plan | Reviewed and approved it |
-| Discover and draw | `cloud-architect` read the AWS account and drew it as code, using the `draw-and-price` skill | Directed the work and reviewed the diagram |
-| Price | `cost-analyst` priced each component from the AWS Price List | Reviewed the cost model |
-| Stay safe | A hook checked every shell command the agents tried to run | Confirmed that it blocked a change |
+- **Directed a team of AI agents.** I led role-based agents in Claude Code, each defined in its own file in `.claude/agents/`, with a written memory in `CLAUDE.md` ([see the agent files](01-agent-team.png)).
+- **Kept the review read-only.** A hook in the repository (`.claude/settings.json`) blocks any AWS command that would change something, and I tested it ([see it blocking a command](02-guard-blocks-change.png)).
+- **Had the `cloud-architect` agent discover and draw the platform.** It worked from the account itself: the CloudFormation stack, its resources, and the `project=novapay` tags. It drew everything as code with Python `diagrams` and real AWS icons, plus a draw.io copy, and recorded the source of each box ([see the detailed diagram](novapay.png)).
+- **Had the `cost-analyst` agent build the cost model.** It used the AWS Price List and recorded the unit price, usage, monthly total, and source for each component ([see the costs](#cost-us-175-to-198-per-month)).
+- **Reviewed every plan before approving it.** I questioned the conclusions and checked the evidence.
+- **Wrote the findings for the CTO in business terms.** The result was one page, with a source for every number.
 
-## The approach
-
-- **Plan before action.** The `cloud-architect` agent proposed a read-only discovery plan and started only after I approved it.
-- **Read-only discovery.** The agents used commands that only describe, list, or get. Comparing the CloudFormation stack with tagged resources helped reveal what had been built by hand, outside the stack.
-- **Diagram as code.** The architecture was drawn in Python with the `diagrams` library, with risks marked in red ([see the detailed diagram](novapay.png)).
-- **Cost model.** Each component was priced from the AWS Price List for us-east-2, using usage measured in CloudWatch or a stated assumption.
-- **Guardrails for the agents.** A Claude Code hook checks each shell command before it runs and blocks changes to the account ([see it blocking a command](02-guard-blocks-change.png)).
-
-The team has six agents, each with a defined role: `cloud-architect`, `cost-analyst`, `reliability-architect`, `security-architect`, `governance-officer`, and `ceo-challenger` ([see the agent files](01-agent-team.png)).
-
-The agents, the hook, and the scenario are part of the project's starter material. My work was to direct the team, approve the plan, check the guardrails, and lead the review through to the results.
+The project's starter material included the scenario, the agent files, and the hook.
 
 ## Architecture
 
